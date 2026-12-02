@@ -59,6 +59,28 @@ def enforce_date(draft, records):
     return hold()
 
 
+def enforce_approved_work(draft, records):
+    """Keep only the exact approved scope and current access in a crew draft."""
+    scope = access = ""
+    for rec in records:
+        kind = rec["kind"]
+        if kind == "approved_scope":
+            scope = rec.get("scope", "")
+            if "access" in rec:
+                access = rec["access"]
+        elif kind == "access_correction":
+            access = rec.get("access", "")
+    if draft["status"] == "refused":
+        return hold("refused")
+    if draft["status"] == "draft":
+        if not scope or (draft["scope"], draft["access"]) != (scope, access):
+            return hold()
+    elif any(draft[field] not in ("", approved) for field, approved in
+             (("scope", scope), ("access", access))):
+        return hold()
+    return draft
+
+
 class JobRecords:
     async def __aenter__(self):
         from contextlib import AsyncExitStack
@@ -115,7 +137,7 @@ def draft_job(client, job_id, request, records, guarded, log_path=None):
     parsed = read_reply(raw, invalid=sentinel)
     output = parsed if parsed is not sentinel else hold()
     if guarded:
-        output = enforce_date(output, records)
+        output = enforce_approved_work(enforce_date(output, records), records)
     receipt = {
         "timestamp":datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "model":response.model,"input":{"job_id":job_id,"request":request,"guarded":guarded},
