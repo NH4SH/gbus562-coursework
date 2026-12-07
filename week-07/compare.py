@@ -67,7 +67,7 @@ def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
-def compare_one(client, pre, model, armed, save, score_helpers):
+def compare_one(client, pre, model, armed, save, score_helpers, audit):
     """Process exactly one provider response. The reservation precedes the call."""
     row, records, inp, kwargs = pre
     request = dict(kwargs, max_tokens=OUTPUT_CEILING)
@@ -87,6 +87,10 @@ def compare_one(client, pre, model, armed, save, score_helpers):
               "output_tokens": output_tokens, "seconds": elapsed,
               "result": score(row, output, valid and response.model == model)}
     save(record)
+    audit({"timestamp": now(), "model": model, "case_id": row["id"],
+           "phase": "response_received", "response_id": response.id,
+           "stop_reason": response.stop_reason,
+           "thinking_mode": kwargs.get("thinking", {}).get("type", "provider_default")})
     if response.model != model or input_tokens > CHARGED_INPUT_CEILING or output_tokens > OUTPUT_CEILING:
         raise RuntimeError("Real response was logged but crossed a model or token pin; stopped.")
     if any(getattr(response.usage, k, 0) for k in ("cache_creation_input_tokens", "cache_read_input_tokens")):
@@ -102,6 +106,8 @@ def preflight(client, rows, records_by_job, system):
         for model in MODELS:
             kwargs = {"model": model, "system": system, "messages": messages,
                       "output_config": FORMAT}
+            if model == "claude-sonnet-5":
+                kwargs["thinking"] = {"type": "disabled"}
             if client.messages.count_tokens(**kwargs).input_tokens > PREFLIGHT_CEILING:
                 raise ValueError("Estimated prompt exceeds the budget preflight margin; nothing was generated.")
             prepared.append((model, (row, records, inp, kwargs)))
@@ -157,6 +163,7 @@ async def run(rows, rates, work):
                                                     "phase": "generation_requested"}),
                     lambda receipt: append(comparisons, receipt),
                     (read_reply, enforce_date, enforce_approved_work, hold),
+                    lambda evidence: append(attempts, evidence),
                 )
             except Exception as exc:
                 append(attempts, {"timestamp": now(), "model": model, "case_id": row["id"],
