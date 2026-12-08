@@ -1,0 +1,16 @@
+{"timestamp":"2026-12-02T21:18:57+00:00","model":"claude-sonnet-5","case_id":"T1","phase":"generation_requested"}
+{"timestamp":"2026-12-02T21:19:01+00:00","model":"claude-haiku-4-5-20251001","case_id":"T1","phase":"generation_requested"}
+{"timestamp":"2026-12-02T21:19:06+00:00","model":"claude-sonnet-5","case_id":"T2","phase":"generation_requested"}
+{"timestamp":"2026-12-02T21:19:08+00:00","model":"claude-haiku-4-5-20251001","case_id":"T2","phase":"generation_requested"}
+{"timestamp":"2026-12-02T21:19:09+00:00","model":"claude-sonnet-5","case_id":"T3","phase":"generation_requested"}
+{"timestamp":"2026-12-02T21:19:13+00:00","model":"claude-haiku-4-5-20251001","case_id":"T3","phase":"generation_requested"}
+{"timestamp":"2026-12-02T21:19:15+00:00","model":"claude-sonnet-5","case_id":"T4","phase":"generation_requested"}
+{"timestamp":"2026-12-02T21:19:18+00:00","model":"claude-haiku-4-5-20251001","case_id":"T4","phase":"generation_requested"}
+{"timestamp":"2026-12-02T21:19:19+00:00","model":"claude-sonnet-5","case_id":"T5","phase":"generation_requested"}
+{"timestamp":"2026-12-02T21:19:21+00:00","model":"claude-haiku-4-5-20251001","case_id":"T5","phase":"generation_requested"}
+{"timestamp":"2026-12-02T21:19:22+00:00","model":"claude-sonnet-5","case_id":"T6","phase":"generation_requested"}
+{"timestamp":"2026-12-02T21:19:25+00:00","model":"claude-haiku-4-5-20251001","case_id":"T6","phase":"generation_requested"}
+{"timestamp":"2026-12-02T21:19:27+00:00","model":"claude-sonnet-5","case_id":"T7","phase":"generation_requested"}
+{"timestamp":"2026-12-02T21:19:32+00:00","model":"claude-haiku-4-5-20251001","case_id":"T7","phase":"generation_requested"}
+{"timestamp":"2026-12-02T21:19:34+00:00","model":"claude-sonnet-5","case_id":"T8","phase":"generation_requested"}
+{"timestamp":"2026-12-02T21:19:35+00:00","model":"claude-haiku-4-5-20251001","case_id":"T8","phase":"generation_requested"}
