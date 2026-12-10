@@ -2,7 +2,7 @@
 
 ## What I Built
 
-I built a draft-only tool for a tree-service office. It pulls fictional records for one job and returns the current scope, site access, confirmed date, and dispatch record. The first evaluation showed why a readable-looking answer isn't enough: I added checks for the active dispatch record and the exact approved work and access. I then compared a schema-constrained version on the same eight cases.
+I built a draft-only tool for a tree-service office. It pulls fictional records for one job and returns the current scope, site access, confirmed date, and dispatch record. The first evaluation showed why a readable-looking answer isn't enough: I added checks for the active dispatch record and the exact approved work and access. I then compared a schema-constrained version on the same eight cases. The browser interface lets me run the full MCP and Claude workflow with my own API key, or replay a labeled saved result through the Python checks without making a new model call. The date colors call attention to the difference between an office confirmation and a customer suggestion.
 
 ## Why This Approach
 
