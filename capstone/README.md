@@ -6,7 +6,7 @@ At a small tree-service company, a crew handoff has to answer three questions: w
 
 ## Demo
 
-**Recording:** The narrated screen recording is not linked yet. You can run the interactive demo below now.
+**Recording:** The narrated screen recording is not linked yet. The walkthrough starts with a fresh PINE request, then uses labeled saved replays of CEDAR and BIRCH to show how the tool handles an unconfirmed date and a held draft.
 
 ![Flow diagram: fictional records, read-only lookup, Claude draft, and a check that releases an internal draft or holds it for office review](handoff-flow.svg)
 
@@ -32,7 +32,17 @@ py -3 -m venv .venv
 .venv\Scripts\python.exe capstone/web_demo.py
 ```
 
-Open [the local demo](http://127.0.0.1:8765) if your browser doesn’t open automatically. Start with **PINE · Confirmed work** and click **Replay saved run**. The preloaded cases replay saved outputs through the original Python checks, not a new model call. For a fresh, billable example, set `ANTHROPIC_API_KEY` privately and start with `--live`. Live browser calls do not change the original run logs.
+Open [the local demo](http://127.0.0.1:8765) if your browser doesn’t open automatically.
+
+### Run the full tool with Claude
+
+1. Set `ANTHROPIC_API_KEY` privately in your terminal using your own Anthropic API key. Do not put the key in source code or the browser.
+2. Add `--live` to the launch command above. For example, on macOS: `.venv/bin/python capstone/web_demo.py --live`.
+3. Choose **PINE · Confirmed work**, click **Run live model**, and confirm the billable request. This looks up the fictional job through MCP, calls Claude, and checks the new answer against the approved scope, access instructions, and confirmed dispatch record. A new response can be held for review rather than released as a draft.
+
+### Try the saved examples without an API key
+
+Launch without `--live`. Choose a case and click **Replay saved run**. The tool rechecks the saved model output with the same Python safeguards, but it does not request a new model answer. The browser demo does not append to the retained evaluation logs.
 
 ### Offline checks
 
