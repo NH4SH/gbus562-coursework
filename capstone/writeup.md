@@ -20,11 +20,11 @@ Model: claude-sonnet-5
 
 Prices used: $2.00 per million input tokens and $10.00 per million output tokens, as recorded in Week 7.
 
-Cost per run: $0.001445375, averaged across all 16 Sonnet 5 rows in capstone/runs/log.jsonl.
+Cost per run: $0.0015496842, averaged across all 19 Sonnet 5 rows in capstone/runs/log.jsonl.
 
 Monthly volume: 44
 
-Monthly cost: $0.06359650 at the observed average (44 × $0.001445375).
+Monthly cost: $0.06818610 at the observed average (44 × $0.0015496842).
 
 I use Sonnet for this calculation so it lines up with this project's own run log. The separate Week 7 comparison found Haiku also passed eight of eight and averaged $0.00073325 and 1.81 seconds, versus $0.00362450 and 3.18 seconds for Sonnet under that comparison's settings. Haiku is the first model I'd try for an office-reviewed pilot. These are model charges, not measured labor savings or production reliability.
 
@@ -40,8 +40,8 @@ Failed run: 2026-11-24T14:14:03+00:00
 
 What went wrong: BIRCH did not return a response the validator could parse as the required JSON object. The tool held the draft instead of guessing, but the old receipt did not capture a provider stop reason, so I cannot say why the response was invalid.
 
-How I fixed it: In the later comparison I asked for schema-constrained output and still checked the approved scope, current access, and confirmed date against the fictional records. The same request then returned debris hauling only, side-lot access, and January 22, 2027 from B2.
+How I fixed it: I added a JSON schema for the model response and kept the existing checks for scope, access, and confirmed dispatch. I ran the exact guarded BIRCH request again through the capstone tool. It returned debris hauling only, side-lot access, and January 22, 2027 from B2.
 
-Fixed run: 2026-12-02T21:19:08+00:00
+Fixed run: 2026-12-10T04:54:41+00:00
 
-The fixed timestamp is in the untouched [Week 7 comparison log](../week-07/runs/compare.jsonl), not in the original capstone log. It matches the BIRCH job and request text, not the complete input metadata or runner configuration. The December 7 changes were offline checks, not the cause of the December 2 pass.
+Both timestamps are in the [capstone run log](runs/log.jsonl), and both rows have the same job, request text, and guarded mode. The later run used the structured output format evaluated separately in Week 7. I also ran two new requests covering the revised oak scope and the updated maple access instructions. Their receipts follow the BIRCH retest. The original 16 receipts are unchanged.

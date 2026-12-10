@@ -10,7 +10,7 @@ At a small tree-service company, a crew handoff has to answer three questions: w
 
 ![Flow diagram: fictional records, read-only lookup, Claude draft, and a check that releases an internal draft or holds it for office review](handoff-flow.svg)
 
-The untouched [capstone run log](runs/log.jsonl) contains the November pilot. The [later comparison](../week-07/runs/compare.jsonl) includes the matching BIRCH retest and the model cost evidence.
+The [capstone run log](runs/log.jsonl) retains all 16 November pilot receipts and appends three new Sonnet runs: the exact BIRCH retest and two new requests. It covers 10 distinct inputs. The [separate Week 7 comparison](../week-07/runs/compare.jsonl) contains the model comparison evidence.
 
 ## How to Run
 
