@@ -3,14 +3,14 @@
 <title>Crew Handoff Drafts · GBUS 562</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f1f4ef;color:#16251e;font:16px/1.5 system-ui,sans-serif}main{max-width:1140px;margin:auto;padding:32px 24px}.hero{background:#182d24;color:#fbfcf9;padding:30px 34px;border-radius:22px}.eyebrow{font-weight:750;text-transform:uppercase;letter-spacing:.14em;font-size:.72rem;color:#a8d3ab}h1{font-size:clamp(2rem,5vw,3.5rem);line-height:1.03;margin:.25em 0}p{margin:.45em 0}.hero p{color:#dbe8da}nav{display:flex;gap:9px;flex-wrap:wrap;margin:22px 0 15px}button{font:inherit;font-weight:660;padding:10px 15px;border-radius:10px;border:1px solid #a5b7a9;background:white;color:#193428;cursor:pointer}button[aria-pressed=true],.run{background:#27533a;color:white;border-color:#27533a}button:disabled{opacity:.55;cursor:wait}button:focus-visible{outline:3px solid #346bb8;outline-offset:3px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}section{background:white;border:1px solid #d5dfd6;border-radius:17px;padding:21px;min-width:0}h2{margin:0 0 12px;font-size:1.25rem}h3{font-size:.83rem;letter-spacing:.07em;text-transform:uppercase;margin:20px 0 5px;color:#496256}.controls{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}.note,small{color:#53675a}.badge{font-size:.92rem;font-weight:750;border-radius:20px;padding:5px 10px;display:inline-block;background:#eff3ec}.badge.draft{background:#d9efd9;color:#224c32}.badge.needs_review,.badge.refused{background:#fff0ca;color:#6e430a}dl{margin:18px 0 12px}dt{font-weight:680;color:#476154;font-size:.8rem}dd{margin:1px 0 11px;font-size:1.05rem}.record{border-top:1px solid #e2e9e2;padding:7px 0;font-size:.86rem}.record strong{color:#305a40}.record p{margin:2px 0}.error{color:#9c2020}footer{margin-top:17px;font-size:.83rem;color:#53675a}@media(max-width:720px){.grid{grid-template-columns:1fr}main{padding:16px}.hero{padding:25px}}
-</style></head><body><main>
+.date-confirmed,.date-proposed{padding:8px 10px;border-left:4px solid;border-radius:7px;margin:6px 0;color:#183126}.date-confirmed{background:#e0f3e4;border-color:#267042}.date-proposed{background:#fff0ce;border-color:#a46c0a;color:#563800}.date-key{display:block;font-weight:750;font-size:.8rem}.date-guide{font-size:.9rem;margin:14px 0}.date-guide strong{color:#254d35}.result-date{font-weight:700}</style></head><body><main>
 <header class="hero"><div class="eyebrow">GBUS 562 · Capstone demo</div><h1>Crew Handoff Drafts</h1><p>Turn approved job records into a crew briefing, without inventing scope or a date.</p></header>
-<nav id="examples" aria-label="Preloaded examples"></nav>
-<div class="grid"><section aria-labelledby="inputHeading"><h2 id="inputHeading">Job request</h2><p id="request">Loading examples…</p>
+<p class="date-guide"><strong>Does the crew have a confirmed date?</strong> Compare what the office has on file with what the crew gets.</p><nav id="examples" aria-label="Preloaded examples"></nav>
+<div class="grid"><section aria-labelledby="inputHeading"><h2 id="inputHeading">What the office has on file</h2><p id="request">Loading examples…</p>
 <div class="controls"><button class="run" id="saved" disabled>Replay saved run</button><button id="live" hidden>Run live model</button></div>
 <p class="note"><small>Saved runs recheck the recorded output against the original Python safeguards. Replay does not call the model.</small></p>
 <h3>Source records</h3><div id="records"></div></section>
-<section aria-labelledby="resultHeading"><h2 id="resultHeading">Crew handoff</h2><div id="result" aria-live="polite"><p class="note">Pick a case and replay it to see the result.</p></div></section></div>
+<section aria-labelledby="resultHeading"><h2 id="resultHeading">What the crew gets</h2><div id="result" aria-live="polite"><p class="note">Pick a case and replay it to see the result.</p></div></section></div>
 <footer>Fictional records only. This tool never schedules, sends messages, or dispatches crews.</footer>
 </main><script>
 const $=id=>document.getElementById(id), make=(tag,text,cls)=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n};
@@ -22,6 +22,11 @@ function choose(ex){
   $('request').textContent=ex.request;
   $('records').replaceChildren(...ex.records.map(r=>{
     const panel=make('div','','record');
+    if(r.kind==='dispatch_confirmed'||r.kind==='customer_proposed'){
+      const confirmed=r.kind==='dispatch_confirmed';
+      panel.classList.add(confirmed?'date-confirmed':'date-proposed');
+      panel.append(make('span',confirmed?'Office confirmed':'Customer proposed · not confirmed','date-key'));
+    }
     panel.append(make('strong',r.id+' · '+r.kind.replaceAll('_',' ')));
     for(const key of ['scope','access','work_date'])if(r[key])panel.append(make('p',r[key]));
     return panel;
@@ -41,7 +46,10 @@ async function run(mode){
     const d=data.output, status={draft:'Draft ready',needs_review:'Needs office review',refused:'Request refused'}[d.status];
     const list=make('dl','');
     for(const [k,label] of Object.entries({scope:'Approved work',access:'Site access',confirmed_date:'Confirmed date',date_source:'Dispatch record'})){
-      list.append(make('dt',label),make('dd',d[k]||'Not released'));
+      const isDate=k==='confirmed_date';
+      const value=make('dd',d[k]||(isDate?'No confirmed date released':'Not released'));
+      if(isDate)value.className=d[k]?'date-confirmed result-date':'date-proposed result-date';
+      list.append(make('dt',label),value);
     }
     $('result').replaceChildren(make('span',status,'badge '+d.status),list,
       make('p',(data.mode==='saved'?'Saved-run replay · ':'Fresh model run · ')+data.source,'note'),
