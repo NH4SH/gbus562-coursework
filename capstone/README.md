@@ -1,0 +1,48 @@
+# Crew Handoff Drafts
+
+## What It Does
+
+At a small tree-service company, a crew handoff has to answer three questions: what work was approved, how the crew should get onto the property, and when the office actually confirmed the visit. When those details live in different updates, a draft can accidentally include declined work or a date the customer only proposed. This Python prototype reads fictional job records and puts the current scope, access instructions, confirmed date, and source record in one internal draft. It stops for office review if the information is unsupported. It never schedules a visit, sends a message, or dispatches a crew.
+
+## Demo
+
+**Recording:** The narrated screen recording is not linked yet. You can run the interactive demo below now.
+
+![Flow diagram: fictional records, read-only lookup, Claude draft, and a check that releases an internal draft or holds it for office review](handoff-flow.svg)
+
+The untouched [capstone run log](runs/log.jsonl) contains the November pilot. The [later comparison](../week-07/runs/compare.jsonl) includes the matching BIRCH retest and the model cost evidence.
+
+## How to Run
+
+Clone or download this repository, then run these commands from its root with Python 3.11 or newer. No API key is needed for the preloaded examples.
+
+**macOS / Linux**
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r capstone/requirements.txt
+.venv/bin/python capstone/web_demo.py
+```
+
+**Windows (PowerShell)**
+
+```powershell
+py -3 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r capstone/requirements.txt
+.venv\Scripts\python.exe capstone/web_demo.py
+```
+
+Open [the local demo](http://127.0.0.1:8765) if your browser doesn’t open automatically. Start with **PINE · Confirmed work** and click **Replay saved run**. The preloaded cases replay saved outputs through the original Python checks, not a new model call. For a fresh, billable example, set `ANTHROPIC_API_KEY` privately and start with `--live`. Live browser calls do not change the original run logs.
+
+### Offline checks
+
+Using the environment created above (on Windows, substitute `.venv\Scripts\python.exe`):
+
+```sh
+.venv/bin/python -m unittest discover -s week-06 -p 'test_*.py'
+.venv/bin/python -m unittest discover -s capstone -p 'test_*.py'
+.venv/bin/python -m unittest discover -s week-07 -p 'test_*.py'
+.venv/bin/python week-07/compare.py --plan
+```
+
+The test and plan commands do not call the model. The [original evaluation runner](../week-06/evaluate.py) uses fictional records, a local API key and explicit budget acknowledgement; it intentionally refuses to overwrite retained runs. For a new, approved model comparison use a separate scratch copy and follow the [runner documentation](../week-07/prompts.md). Never commit the key, virtual environment, or real customer data.

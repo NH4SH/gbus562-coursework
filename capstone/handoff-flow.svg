@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" role="img" aria-labelledby="title desc">
+<title id="title">Crew handoff workflow</title><desc id="desc">Fictional job records feed a read-only MCP lookup and Claude. A code check branches to an office-review draft or a hold. No dispatch happens.</desc>
+<rect width="920" height="430" rx="22" fill="#f3f6ed"/><g font-family="Arial,sans-serif" fill="#173c2b">
+<text x="46" y="66" font-size="34" font-weight="bold">Crew handoff workflow</text><text x="47" y="101" font-size="19">Fictional inputs. Internal review. No automatic dispatch.</text>
+<g fill="#fff" stroke="#9bb7a4"><rect x="46" y="150" width="177" height="85" rx="12"/><rect x="255" y="150" width="177" height="85" rx="12"/><rect x="464" y="150" width="177" height="85" rx="12"/><rect x="673" y="150" width="200" height="85" rx="12"/></g>
+<g font-size="20" font-weight="bold"><text x="63" y="183">Job records</text><text x="270" y="183">Read-only MCP</text><text x="481" y="183">Claude draft</text><text x="688" y="183">Check evidence</text></g>
+<g font-size="15"><text x="63" y="211">Scope, access, date</text><text x="270" y="211">Fetch one job</text><text x="481" y="211">Five JSON fields</text><text x="688" y="211">Match current records</text></g>
+<g font-size="25"><text x="226" y="202">→</text><text x="435" y="202">→</text><text x="644" y="202">→</text></g>
+<path d="M773 235v38H656v28m117-28h51v28" stroke="#537963" stroke-width="3" fill="none"/>
+<rect x="564" y="301" width="182" height="61" rx="12" fill="#d8ebdf"/><rect x="759" y="301" width="115" height="61" rx="12" fill="#f5e3c9"/>
+<g font-size="17" font-weight="bold"><text x="582" y="337">Office reviews draft</text><text x="785" y="337">Hold</text></g></g></svg>

@@ -18,6 +18,8 @@ This repository contains my semester coursework for GBUS 562: AI Language Models
 
 7. **Week 7:** Compared Claude Sonnet 5 and Haiku 4.5 on all eight crew-handoff cases. See the [write-up](week-07/writeup.md), [comparison runner](week-07/compare.py), and [unaltered run log](week-07/runs/compare.jsonl).
 
+8. **Capstone:** [Crew Handoff Drafts](capstone/README.md), with a fictional tree-service workflow, retained evaluation evidence, and a draft-only safety boundary.
+
 ### Play Week 1
 
 Download or clone this repository and open `week-01/connect-four.html` in a modern browser. Choose a column with its numbered button or press a number key from 1 to 7. Connect four discs horizontally, vertically, or diagonally. Use **New game** to restart.
