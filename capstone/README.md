@@ -6,7 +6,7 @@ At a small tree-service company, a crew handoff has to answer three questions: w
 
 ## Demo
 
-**Recording:** The narrated screen recording is not linked yet. The walkthrough starts with a fresh PINE request, then uses labeled saved replays of CEDAR and BIRCH to show how the tool handles an unconfirmed date and a held draft.
+**Recording:** [Watch or download the narrated screen recording (3:19, MOV)](crew-handoff-demo.mov). The walkthrough shows fresh Claude calls and labeled saved replays, including how the tool holds an unconfirmed or unsupported handoff for office review.
 
 ![Flow diagram: fictional records, read-only lookup, Claude draft, and a check that releases an internal draft or holds it for office review](handoff-flow.svg)
 
